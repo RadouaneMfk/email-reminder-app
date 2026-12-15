@@ -37,18 +37,20 @@ const userSchema = new mongoose.Schema({
 })
 
 userSchema.pre("save", async function () {
-	if (!this.isModified("password"))
-		return ;
+	if (!this.isModified("password") || !this.password)
+		return;
 	const salt = await bcrypt.genSalt(10);
 	this.password = await bcrypt.hash(this.password, salt);
 })
 
-userSchema.methods.comparePassword = async function(inputPassword) {
+userSchema.methods.comparePassword = async function (inputPassword) {
+	if (!this.password || !inputPassword) return false;
 	return await bcrypt.compare(inputPassword, this.password);
 }
-userSchema.methods.compareOTP = async function(inputCode) {
+
+userSchema.methods.compareOTP = async function (inputCode) {
+	if (!this.OTPcode || !inputCode) return false;
 	return await bcrypt.compare(inputCode, this.OTPcode);
 }
-
 const User = mongoose.model("User", userSchema);
 export default User;
