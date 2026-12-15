@@ -6,7 +6,7 @@ the front-end isn't the best, bcz i'm focusing on the back-end more, i just have
 
 ## 🌐 Live Demo
 
-[https://email-reminder-app-production.up.railway.app](https://email-reminder-app-production.up.railway.app)
+[https://email-reminder-app-1.up.railway.app](https://email-reminder-app-production.up.railway.app)
 
 ---
 
